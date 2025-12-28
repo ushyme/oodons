@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="whatsapp_mock_frontend_view" name="WhatsApp Mock Chat">
+        <t t-call="web.layout">
+            <t t-set="title">WhatsApp Mock</t>
+            <t t-set="head">
+                <style>
+                    html, body { height: 100%; margin: 0; overflow: hidden; }
+                    #wrapwrap { height: 100%; }
+                </style>
+            </t>
+            
+            <t t-call-assets="whatsapp_mock.assets_mock_ui"/>
+
+            <div id="whatsapp_mock_app" class="h-100 w-100">
+                <!-- Owl App will mount here -->
+                <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x me-2"/> Loading...
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

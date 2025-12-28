@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_whatsapp_mock_root" name="Mock / Testing" parent="whatsapp.whatsapp_menu_main" sequence="900" groups="whatsapp.group_whatsapp_admin"/>
+    <menuitem id="menu_whatsapp_mock_message" name="API Logs" parent="menu_whatsapp_mock_root" action="action_whatsapp_mock_message"/>
+
+    <record id="action_whatsapp_mock_frontend_ui" model="ir.actions.act_url">
+        <field name="name">Frontend Chat UI</field>
+        <field name="url">/whatsapp_mock/ui</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_whatsapp_mock_frontend_ui" name="Frontend Chat UI" parent="menu_whatsapp_mock_root" action="action_whatsapp_mock_frontend_ui" sequence="10"/>
+</odoo>
