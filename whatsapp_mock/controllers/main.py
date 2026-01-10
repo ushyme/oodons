@@ -15,13 +15,13 @@ class WhatsappMockController(http.Controller):
         """Render the main chat interface."""
         return request.render('whatsapp_mock.whatsapp_mock_frontend_view', {})
 
-    @http.route('/whatsapp_mock/api/init_data', type='json', auth='public')
+    @http.route('/whatsapp_mock/api/init_data', type='jsonrpc', auth='public')
     def get_init_data(self):
         # Return available WhatsApp accounts
         accounts = request.env['whatsapp.account'].sudo().search_read([], ['name', 'phone_uid'])
         return {'accounts': accounts}
 
-    @http.route('/whatsapp_mock/api/chats', type='json', auth='public')
+    @http.route('/whatsapp_mock/api/chats', type='jsonrpc', auth='public')
     def get_chats(self):
         messages = request.env['whatsapp.mock.message'].sudo().search_read(
             [],
@@ -65,7 +65,7 @@ class WhatsappMockController(http.Controller):
 
         return result
 
-    @http.route('/whatsapp_mock/api/validate_phone', type='json', auth='public')
+    @http.route('/whatsapp_mock/api/validate_phone', type='jsonrpc', auth='public')
     def validate_phone(self, phone_number):
         if not phone_number:
             return {'error': 'Phone number is required'}
@@ -81,7 +81,7 @@ class WhatsappMockController(http.Controller):
         except Exception as error:  # noqa: BLE001
             return {'error': str(error)}
 
-    @http.route('/whatsapp_mock/api/messages', type='json', auth='public')
+    @http.route('/whatsapp_mock/api/messages', type='jsonrpc', auth='public')
     def get_messages(self, wa_account_id, phone_number):
         if not wa_account_id or not phone_number:
             return []
@@ -140,7 +140,7 @@ class WhatsappMockController(http.Controller):
             return incoming_message.get('text', {}).get('body', '')
         return f"[{incoming_message.get('type')}]"
 
-    @http.route('/whatsapp_mock/api/send', type='json', auth='public')
+    @http.route('/whatsapp_mock/api/send', type='jsonrpc', auth='public')
     def send_message(self, wa_account_id, phone_number, message, profile_name=None):
         try:
             account_id = int(wa_account_id)
