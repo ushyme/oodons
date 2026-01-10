@@ -76,7 +76,7 @@ WhatsAppApi._WhatsAppApi__api_requests = _mock_api_requests
 
 def _get_latency(env, key, default=0):
     try:
-        return float(env['ir.config_parameter'].sudo().get_param(key, default))
+        return float(env['ir.config_parameter'].sudo().get_float(key, default))
     except ValueError:
         return default
 

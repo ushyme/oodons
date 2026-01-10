@@ -198,7 +198,7 @@ class WhatsappMockController(http.Controller):
         })
 
         # Simulate latency
-        delay = float(request.env['ir.config_parameter'].sudo().get_param('whatsapp_mock.latency_receive', 0))
+        delay = float(request.env['ir.config_parameter'].sudo().get_float('whatsapp_mock.latency_receive', 0))
         if delay > 0:
             time.sleep(delay)
 
