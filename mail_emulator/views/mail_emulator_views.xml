@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_mail_emulator_form" model="ir.ui.view">
+            <field name="name">mail.emulator.form</field>
+            <field name="model">mail.emulator</field>
+            <field name="arch" type="xml">
+                <form string="Mail Emulator">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            Select a <b>sender</b> and <b>recipient aliases</b> (for new records) or a <b>target record</b> (to emulate a reply/update).
+                        </div>
+                        <div class="oe_title">
+                            <label for="subject"/>
+                            <h1>
+                                <field name="subject" placeholder="e.g. Question about my order"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Parties">
+                                <field name="sender_partner_id" 
+                                       widget="res_partner_many2one"
+                                       context="{'show_email': True}"/>
+                                <field name="recipient_alias_ids" 
+                                       widget="many2many_tags"
+                                       options="{'no_create': True}"
+                                       placeholder="Select aliases (To)..."/>
+                            </group>
+                            <group string="Routing &amp; Threading">
+                                <field name="res_model_id" options="{'no_create': True}"/>
+                                <field name="res_model" invisible="1"/>
+                                <field name="res_id" 
+                                       invisible="not res_model_id"
+                                       placeholder="Pick the specific record..."/>
+                                <field name="manual_message_id" 
+                                       groups="base.group_no_one"
+                                       placeholder="&lt;custom@id.com&gt;"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Email Content" name="content">
+                                <field name="body" widget="html" options="{'style-inline': true}"/>
+                                <group string="Attachments">
+                                    <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_send" string="Emulate Incoming Email" type="object" class="btn-primary" data-hotkey="q"/>
+                        <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_mail_emulator" model="ir.actions.act_window">
+            <field name="name">Mail Emulator</field>
+            <field name="res_model">mail.emulator</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_mail_emulator"
+                  name="Mail Emulator"
+                  parent="mail.menu_configuration"
+                  action="action_mail_emulator"
+                  sequence="100"/>
+    </data>
+</odoo>
